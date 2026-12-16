@@ -41,7 +41,7 @@ The render writes `massing_review_16x9.mp4`, `massing_review_9x16.mp4`, an SRT a
 
 **Frame rate.** Interpolation is the default for low-frame-rate footage. It can warp thin parts (railings, mullions, cables, grid lines) and fast camera turns; when a shot does, set `"retime": "blend"` or `"repeat"` on that segment. RIFE AI interpolation is used only if `rife-ncnn-vulkan` is installed and you pass `--engine rife`.
 
-**Narration.** Draft with the free `placeholder` voice (timed silence that drives captions), then use a recorded file, Piper or edge-tts. ElevenLabs is supported but bills the account it runs on. See [narration and captions](skills/bimja-video-studio/references/narration.md).
+**Narration.** Draft with the free `placeholder` voice (timed silence that drives captions). For client films the free default is Piper with the `en_US-ljspeech-high` voice, which runs offline and was trained on public-domain recordings: `pip install piper-tts`, `bvs voices download`, then render `examples/recipes/massing-review-voiced.json`. Voices whose terms forbid commercial use stop a client render. edge-tts is for internal drafts only, and ElevenLabs bills the account it runs on. See [narration and captions](skills/bimja-video-studio/references/narration.md).
 
 **Protected terms.** Keep client names and NDA project codes in `~/.bvs-denylist` (one per line, never committed). The wording check reads it, and `python3 scripts/check_repo_clean.py` fails if any file in the repository mentions one.
 
@@ -51,7 +51,7 @@ The render writes `massing_review_16x9.mp4`, `massing_review_9x16.mp4`, an SRT a
 - **Claude Desktop or any MCP client:** run `bvs-mcp` (stdio). Set `BVS_WORKSPACE` to the folder holding your renders; every path the tools touch must be inside it.
 - **Codex and other hosts:** [plugin.json](plugin.json) and [.codex-plugin/plugin.json](.codex-plugin/plugin.json) point at the `skills/` folder.
 
-MCP tools: `studio_capabilities`, `inspect_sequence`, `sequence_to_mp4`, `retime_sequence`, `recipe_schema`, `validate_recipe`, `render_film`, `check_video`, `contact_sheet`, `make_sample_sequence`, `lint_text`.
+MCP tools: `studio_capabilities`, `inspect_sequence`, `sequence_to_mp4`, `retime_sequence`, `recipe_schema`, `validate_recipe`, `render_film`, `check_video`, `contact_sheet`, `make_sample_sequence`, `lint_text`, `list_voices`, `download_voice`.
 
 Agents working on this repository should read [AGENTS.md](AGENTS.md).
 

@@ -74,8 +74,10 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg fonts-dejavu-core fonts-inter
-          python -m pip install .
-      - name: Run every test, including full renders on synthetic footage
+          python -m pip install . 'piper-tts==1.9.2'
+      - name: Download the free narration voice (public-domain LJ Speech recordings)
+        run: bvs voices download en_US-ljspeech-high
+      - name: Run every test, including full renders and real Piper narration on synthetic footage
         run: python -m unittest discover -v
       - name: Command line smoke test
         run: |
@@ -85,3 +87,20 @@ jobs:
           bvs sample orbit --frames 12 --size 640x360
           bvs retime orbit retimed.mp4 --from 6 --to 24 --quality fast
           bvs check retimed.mp4 --duration 2
+      - name: Render the narrated example and check delivery
+        run: |
+          bvs sample samples/orbit --frames 48
+          python -c "from bimja_video_studio import samples; samples.make_still('samples/still.png')"
+          bvs tone-bed samples/bed.wav --seconds 40
+          bvs render examples/recipes/massing-review-voiced.json --out samples/renders > samples/renders-summary.json
+          python -c "import json; d=json.load(open('samples/renders/massing_review_voiced_report.json')); print(json.dumps({'narration': d['narration'], 'audio': d['audio'], 'checks': [o['check'] for o in d['outputs']], 'warnings': d['warnings']}, indent=2)); assert all(o['check']['ok'] for o in d['outputs']); assert all(n['provider'] == 'piper' and n['real'] for n in d['narration'])"
+      - name: Keep the narrated example for review
+        uses: actions/upload-artifact@v4
+        with:
+          name: narrated-example
+          path: |
+            samples/renders/massing_review_voiced_16x9.mp4
+            samples/renders/massing_review_voiced_16x9.srt
+            samples/renders/massing_review_voiced_16x9_contact.png
+            samples/renders/massing_review_voiced_report.json
+          retention-days: 14

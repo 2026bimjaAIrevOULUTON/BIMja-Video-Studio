@@ -3,10 +3,13 @@
 - placeholder: timed silence from a words-per-second estimate, so a cut can be locked
   before the real voice exists. Reported as a placeholder, never as narration.
 - file: your own recordings (one file per line, or one file for the whole film).
-- piper: local, offline neural TTS via the `piper` command (installed separately; the
-  current piper-tts is GPL-3.0, so it is called as a separate program, never imported).
-- edge-tts: Microsoft's free online voices via the `edge-tts` command (LGPL-3.0,
-  called as a separate program). Needs internet; output terms are Microsoft's.
+- piper: the free default for client films. Local, offline neural TTS via the `piper`
+  command (pip install piper-tts; GPL-3.0, so it is run as a separate program, never
+  imported). voice = a name such as en_US-ljspeech-high found in BVS_VOICES, or a path
+  to a .onnx model. Which voices allow client work is recorded in voices.py.
+- edge-tts: Microsoft's online read-aloud voices via the unofficial `edge-tts` client.
+  Microsoft publishes no licence for using that service outside the Edge browser, so it
+  is for internal drafts only; client and public films refuse it.
 - elevenlabs: ElevenLabs API with your own key in ELEVENLABS_API_KEY. Paid per character
   and licensed by your ElevenLabs plan.
 """
@@ -21,7 +24,7 @@ import urllib.request
 from dataclasses import dataclass
 from pathlib import Path
 
-from . import ffmpeg
+from . import ffmpeg, voices as voice_mod
 
 WORDS_PER_SECOND = 2.6
 
@@ -53,12 +56,44 @@ def providers() -> dict[str, dict]:
         "placeholder": {"available": True, "note": "Timed silence for locking the cut; replace before delivery."},
         "file": {"available": True, "note": "Your own recorded lines."},
         "piper": {"available": bool(shutil.which(os.environ.get("BVS_PIPER", "piper"))),
-                  "note": "Offline neural TTS; voice = path to a .onnx voice model. GPL-3.0 program, run separately."},
+                  "note": f"Free, offline; default for client films. Default voice {voice_mod.DEFAULT_VOICE} "
+                          "(public-domain recordings). See `bvs voices`.",
+                  "voices": voice_mod.catalog()},
         "edge-tts": {"available": bool(shutil.which("edge-tts")),
-                     "note": "Free Microsoft online voices, e.g. en-GB-SoniaNeural, en-IN-NeerjaNeural, hi-IN-SwaraNeural."},
+                     "note": "Free Microsoft online voices for internal drafts only; no published licence "
+                             "for client use, so client and public films refuse it."},
         "elevenlabs": {"available": bool(os.environ.get("ELEVENLABS_API_KEY")),
                        "note": "Needs your ElevenLabs API key and voice id; billed to your account."},
     }
+
+
+def length_scale(rate: str) -> float:
+    """'+10%' (faster) -> 0.909; Piper's length scale is the inverse of speaking rate."""
+    r = (rate or "+0%").strip().rstrip("%")
+    try:
+        pct = float(r)
+    except ValueError:
+        raise ValueError(f"rate looks like +10% or -5%, got {rate!r}") from None
+    return 1.0 / max(0.5, min(2.0, 1.0 + pct / 100.0))
+
+
+def licence_findings(provider: str, voice: str, audience: str) -> list[dict]:
+    """Whether the chosen voice may be used for this audience."""
+    out = []
+    client = audience in ("client", "public")
+    if provider == "edge-tts":
+        out.append({"level": "error" if client else "warning", "where": "audio.narration", "rule": "voice-licence",
+                    "message": "edge-tts uses Microsoft's read-aloud service, which has no published licence for "
+                               "client work; use piper for client and public films"})
+    elif provider == "piper":
+        v = voice_mod.status(voice or voice_mod.DEFAULT_VOICE)
+        if v.use == "no":
+            out.append({"level": "error" if client else "warning", "where": "audio.narration", "rule": "voice-licence",
+                        "message": f"{v.name}: {v.reason} Use {voice_mod.DEFAULT_VOICE} for client films"})
+        elif v.use == "unverified":
+            out.append({"level": "warning", "where": "audio.narration", "rule": "voice-licence",
+                        "message": f"{v.name}: {v.reason}"})
+    return out
 
 
 def _cache_name(provider: str, voice: str, rate: str, text: str, ext: str) -> str:
@@ -83,13 +118,13 @@ def speak(text: str, provider: str, workdir: Path, voice: str = "", rate: str = 
     if provider == "piper":
         exe = os.environ.get("BVS_PIPER", "piper")
         if not shutil.which(exe):
-            raise RuntimeError("piper is not installed; install it separately or use another provider")
-        if not voice:
-            raise ValueError("piper needs voice = path to a .onnx voice model")
-        p = workdir / _cache_name("piper", voice, rate, text, ".wav")
+            raise RuntimeError("piper is not installed (pip install piper-tts) or set BVS_PIPER")
+        model = voice_mod.resolve(voice)
+        p = workdir / _cache_name("piper", str(model), rate, text, ".wav")
         if not p.exists():
-            proc = subprocess.run([exe, "--model", voice, "--output_file", str(p)], input=text, text=True,
-                                  capture_output=True)
+            cmd = [exe, "--model", str(model), "--output_file", str(p),
+                   "--length_scale", f"{length_scale(rate):.3f}", "--sentence_silence", "0.25"]
+            proc = subprocess.run(cmd, input=text, text=True, capture_output=True)
             if proc.returncode != 0 or not p.exists():
                 raise RuntimeError(f"piper failed: {proc.stderr[-400:]}")
         return Spoken(text, p, _duration(p), "piper", True)

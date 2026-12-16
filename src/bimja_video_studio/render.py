@@ -98,7 +98,11 @@ class Renderer:
 
     def lint(self) -> list[dict]:
         texts = on_screen_texts(self.r)
-        return lint_text(texts, self.r.audience, denylist([self.base]))
+        found = lint_text(texts, self.r.audience, denylist([self.base]))
+        n = self.r.audio.narration
+        if n and not n.audio and any(not ln.audio for ln in n.lines):
+            found += nar.licence_findings(n.provider, n.voice, self.r.audience)
+        return found
 
     # ---------- planning ----------
     def plan(self) -> list[SegPlan]:
@@ -408,7 +412,7 @@ class Renderer:
         findings = self.lint()
         errors = [f for f in findings if f["level"] == "error"]
         if errors and not self.force:
-            raise RecipeError("On-screen or spoken text failed the wording checks", findings)
+            raise RecipeError("The wording or voice-licence checks failed", findings)
         if self.work.exists():
             shutil.rmtree(self.work)
         self.work.mkdir(parents=True)

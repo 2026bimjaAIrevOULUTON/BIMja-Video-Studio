@@ -173,6 +173,25 @@ def lint_text(texts: list[str], audience: Literal["internal", "client", "public"
     return _lint({f"text[{i}]": t for i, t in enumerate(texts)}, audience, denylist([workspace()]))
 
 
+@mcp.tool()
+def list_voices() -> dict:
+    """Free Piper voices for narration, whether each allows client work, and which are installed.
+    The default for client films is en_US-ljspeech-high (public-domain recordings)."""
+    from . import voices
+    return {"default": voices.DEFAULT_VOICE, "folder": str(voices.voices_dir()), "voices": voices.catalog()}
+
+
+@mcp.tool()
+def download_voice(name: str = "en_US-ljspeech-high") -> dict:
+    """Download a free Piper voice model (about 60-110 MB) from the piper-voices collection into the
+    voices folder. Reports whether the voice's terms allow client work."""
+    from . import voices
+    try:
+        return voices.download(name)
+    except Exception as e:  # noqa: BLE001
+        return _err(e)
+
+
 def main() -> None:
     mcp.run()
 

@@ -6,7 +6,7 @@ import json
 import sys
 from pathlib import Path
 
-from . import __version__, audio, ffmpeg, narration, qa, recipe as recipe_mod, retime as rt, samples, sequence
+from . import __version__, audio, ffmpeg, narration, qa, recipe as recipe_mod, retime as rt, samples, sequence, voices
 from .presets import GRADES, PRESETS, TRANSITIONS, canvas
 from .render import RecipeError, render
 from .style import denylist, lint_text
@@ -76,6 +76,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("out"); p.add_argument("--seconds", type=float, default=60)
 
     sub.add_parser("schema", help="Print the recipe JSON schema")
+    p = sub.add_parser("voices", help="Free Piper voices and whether each allows client work")
+    p.add_argument("action", nargs="?", choices=["list", "download"], default="list")
+    p.add_argument("name", nargs="?", default=None, help="e.g. en_US-ljspeech-high")
 
     a = ap.parse_args(argv)
     try:
@@ -98,6 +101,9 @@ def main(argv: list[str] | None = None) -> int:
         elif a.cmd == "validate":
             r = recipe_mod.load(a.recipe)
             findings = lint_text(recipe_mod.on_screen_texts(r), r.audience, denylist([Path(a.recipe).resolve().parent]))
+            n = r.audio.narration
+            if n and not n.audio and any(not ln.audio for ln in n.lines):
+                findings += narration.licence_findings(n.provider, n.voice, r.audience)
             _print({"valid": True, "segments": len(r.timeline), "presets": r.presets, "lint": findings})
         elif a.cmd == "lint":
             _print(lint_text({f"text[{i}]": t for i, t in enumerate(a.text)}, a.audience, denylist()))
@@ -115,10 +121,15 @@ def main(argv: list[str] | None = None) -> int:
             _print({"music": str(audio.tone_bed(Path(a.out), a.seconds))})
         elif a.cmd == "schema":
             _print(recipe_mod.schema())
+        elif a.cmd == "voices":
+            if a.action == "download":
+                _print(voices.download(a.name or voices.DEFAULT_VOICE))
+            else:
+                _print({"default": voices.DEFAULT_VOICE, "folder": str(voices.voices_dir()), "voices": voices.catalog()})
     except RecipeError as e:
         _print({"error": str(e), "findings": e.findings})
         return 1
-    except (ValueError, FileNotFoundError, ffmpeg.FFmpegError) as e:
+    except (ValueError, FileNotFoundError, RuntimeError, OSError, ffmpeg.FFmpegError) as e:
         _print({"error": str(e)})
         return 1
     return 0

@@ -93,6 +93,27 @@ class SequenceTests(unittest.TestCase):
         self.assertEqual(sq.prefix, "Shot.")
 
 
+@needs_deps
+class VoiceTests(unittest.TestCase):
+    def test_voice_terms(self):
+        from bimja_video_studio import voices
+        self.assertEqual(voices.status("en_US-ljspeech-high").use, "commercial")
+        self.assertEqual(voices.status("/x/en_US-lessac-medium.onnx").use, "no")
+        self.assertEqual(voices.status("en_GB-jenny_dioco-medium").use, "no")
+        self.assertEqual(voices.status("de_DE-thorsten-high").use, "unverified")
+        self.assertTrue(voices.url_for("en_US-ljspeech-high").endswith("/en/en_US/ljspeech/high/en_US-ljspeech-high"))
+
+    def test_licence_findings_by_audience(self):
+        from bimja_video_studio.narration import length_scale, licence_findings
+        self.assertEqual(licence_findings("piper", "", "client"), [])
+        self.assertEqual(licence_findings("piper", "en_US-lessac-high", "client")[0]["level"], "error")
+        self.assertEqual(licence_findings("piper", "en_US-lessac-high", "internal")[0]["level"], "warning")
+        self.assertEqual(licence_findings("edge-tts", "", "public")[0]["level"], "error")
+        self.assertEqual(licence_findings("edge-tts", "", "internal")[0]["level"], "warning")
+        self.assertAlmostEqual(length_scale("+10%"), 1 / 1.1, places=3)
+        self.assertEqual(length_scale("+0%"), 1.0)
+
+
 @needs_media
 class MediaTests(unittest.TestCase):
     @classmethod
@@ -162,6 +183,34 @@ class MediaTests(unittest.TestCase):
         with self.assertRaises(RecipeError):
             bad = dict(r, timeline=[{"type": "opener", "title": "The big reveal"}])
             render(recipe.load(bad), self.tmp, self.tmp / "out2", log=lambda m: None)
+
+    def test_piper_narration(self):
+        """Real voice end to end. Runs when piper and the default voice are installed
+        (`pip install piper-tts` and `bvs voices download`), as in CI."""
+        from bimja_video_studio import narration, recipe, voices
+        from bimja_video_studio.render import render
+        try:
+            voices.resolve("")
+        except FileNotFoundError:
+            self.skipTest("default Piper voice not downloaded")
+        if not narration.providers()["piper"]["available"]:
+            self.skipTest("piper not installed")
+        r = {
+            "title": "Voice check", "presets": ["16:9"], "fps": 24,
+            "timeline": [{"type": "sequence", "path": "orbit", "fps": 6, "retime": "repeat"},
+                         {"type": "end_card", "duration": 2.5, "title": "Next steps"}],
+            "audio": {"narration": {"provider": "piper", "lines": [
+                {"text": "Option B places two towers on a six metre podium.", "at": 0.2}]}},
+            "output": {"name": "voice", "x264_preset": "ultrafast"},
+        }
+        rep = render(recipe.load(r), self.tmp, self.tmp / "voice", log=lambda m: None)
+        line = rep["narration"][0]
+        self.assertEqual((line["provider"], line["real"]), ("piper", True))
+        self.assertGreater(line["duration"], 1.5)
+        self.assertFalse(any("placeholder" in w for w in rep["warnings"]))
+        chk = rep["outputs"][0]["check"]
+        self.assertTrue(chk["ok"], chk["problems"])
+        self.assertAlmostEqual(rep["audio"]["output_lufs"], -14, delta=1.0)
 
 
 @unittest.skipUnless(HAVE_DEPS and HAVE_MCP, "MCP SDK not installed")

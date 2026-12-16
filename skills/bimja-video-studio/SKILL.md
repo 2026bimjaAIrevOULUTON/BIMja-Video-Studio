@@ -35,7 +35,7 @@ Use the `bimja-video-studio` MCP server when it is connected. Otherwise run the 
 
 ## Narration and voice
 
-Read [narration and captions](references/narration.md) before adding a voice. In short: draft with the free `placeholder` provider (timed silence, so captions and pacing are right), then use a recorded file, `piper` or `edge-tts` if installed. **ElevenLabs spends the user's credits; use it only after the user says yes to that render.**
+Read [narration and captions](references/narration.md) before adding a voice. In short: draft with the free `placeholder` provider (timed silence, so captions and pacing are right), then use a recorded file or `piper` with the default voice `en_US-ljspeech-high` (free, offline, public-domain recordings) for anything a client sees. `edge-tts` is for internal drafts only. **ElevenLabs spends the user's credits; use it only after the user says yes to that render.**
 
 ## Rules that always apply
 

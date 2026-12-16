@@ -10,8 +10,9 @@ The Video Studio toolkit calls the programs below; it does not bundle or copy th
 | [pydantic](https://docs.pydantic.dev/) | MIT | Python dependency for the recipe model. |
 | [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk) | MIT | Python dependency for the MCP server. |
 | [Inter](https://rsms.me/inter/) | SIL Open Font Licence 1.1 | Preferred typeface, found on the system. Not bundled. DejaVu is the fallback. |
-| [Piper](https://github.com/OHF-Voice/piper1-gpl) | GPL-3.0 | Optional. Called as a separate program when installed; voice models carry their own licences. |
-| [edge-tts](https://github.com/rany2/edge-tts) | LGPL-3.0 | Optional. Called as a separate program when installed; uses Microsoft's online voice service under its terms. |
+| [Piper](https://github.com/OHF-Voice/piper1-gpl) (piper-tts) | GPL-3.0 | Optional default voice engine. Installed separately and called as a separate program, never imported. It bundles espeak-ng (GPL-3.0). |
+| [Piper voice en_US-ljspeech](https://huggingface.co/rhasspy/piper-voices) | Model trained on LJ Speech (public domain) | Downloaded at run time by `bvs voices download`, never committed. Other voices: see the voice table in the narration reference. |
+| [edge-tts](https://github.com/rany2/edge-tts) | LGPL-3.0 | Optional, internal drafts only. Called as a separate program; uses Microsoft's online read-aloud service, which has no published licence for client use. |
 | [ElevenLabs API](https://elevenlabs.io/) | Commercial service | Optional. Called over HTTPS with the user's own key; usage is billed to that account. |
 | [rife-ncnn-vulkan](https://github.com/nihui/rife-ncnn-vulkan) | MIT | Optional AI frame interpolation, called as a separate program when installed. RIFE model files carry their own licence. |
 | [OpenKatana](https://github.com/rk0neki/OpenKatana) | Apache-2.0 | Optional editing engine, installed separately at the pinned revision and reached through `skills/openkatana-editing/scripts/openkatana_bridge.py`. |

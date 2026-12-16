@@ -176,9 +176,11 @@ class NarrationLine(Strict):
 
 
 class Narration(Strict):
-    provider: Literal["placeholder", "file", "piper", "edge-tts", "elevenlabs"] = "placeholder"
-    voice: str = ""
-    rate: str = "+0%"
+    provider: Literal["placeholder", "file", "piper", "edge-tts", "elevenlabs"] = Field(
+        default="placeholder",
+        description="placeholder for drafting; piper (free, offline) for client films; edge-tts internal drafts only")
+    voice: str = Field(default="", description="piper: voice name or .onnx path (default en_US-ljspeech-high)")
+    rate: str = Field(default="+0%", description="Speaking rate, e.g. +10% faster or -5% slower")
     audio: str | None = Field(default=None, description="One pre-recorded narration file starting at `start`")
     start: Seconds = 0.0
     lines: list[NarrationLine] = Field(default_factory=list)
