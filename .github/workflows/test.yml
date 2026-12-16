@@ -1,0 +1,27 @@
+name: Studio checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install local media tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core python3-pil
+          ffmpeg -version
+          ffprobe -version
+          /usr/bin/python3 -c "from PIL import Image"
+      - name: Check plugin, manifests, bridge and real FFmpeg exports
+        run: /usr/bin/python3 -m unittest discover -v
