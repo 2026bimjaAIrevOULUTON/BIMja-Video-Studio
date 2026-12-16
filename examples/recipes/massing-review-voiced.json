@@ -1,0 +1,179 @@
+{
+  "title": "Massing study review",
+  "audience": "client",
+  "presets": [
+    "16:9"
+  ],
+  "fps": 24,
+  "grade": "clean",
+  "transition": {
+    "type": "fade",
+    "duration": 0.6
+  },
+  "timeline": [
+    {
+      "type": "opener",
+      "duration": 3.2,
+      "kicker": "DESIGN REVIEW",
+      "title": "Massing study",
+      "subtitle": "Option B, podium and two towers"
+    },
+    {
+      "type": "sequence",
+      "path": "../../samples/orbit",
+      "fps": 6,
+      "retime": "interpolate",
+      "fit": "blur",
+      "label": "Orbit",
+      "overlays": [
+        {
+          "type": "north",
+          "rotation": 20,
+          "at": 0.3,
+          "duration": 7.2
+        },
+        {
+          "type": "callout",
+          "target": [
+            0.47,
+            0.22
+          ],
+          "label": "Tower A, 40 m",
+          "at": 0.8,
+          "duration": 3.0
+        },
+        {
+          "type": "callout",
+          "target": [
+            0.56,
+            0.42
+          ],
+          "label": "Tower B, 28 m",
+          "at": 1.6,
+          "duration": 2.6
+        },
+        {
+          "type": "highlight",
+          "box": [
+            0.37,
+            0.49,
+            0.65,
+            0.76
+          ],
+          "label": "Podium, 6 m",
+          "at": 4.6,
+          "duration": 3.2
+        },
+        {
+          "type": "dimension",
+          "a": [
+            0.38,
+            0.53
+          ],
+          "b": [
+            0.64,
+            0.6
+          ],
+          "text": "30.0 m",
+          "at": 5.0,
+          "duration": 2.8
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "duration": 2.6,
+      "kicker": "NEXT",
+      "title": "Two items to confirm",
+      "align": "left"
+    },
+    {
+      "type": "still",
+      "path": "../../samples/still.png",
+      "duration": 3.6,
+      "push_in": 0.06,
+      "fit": "crop",
+      "focus": [
+        0.52,
+        0.55
+      ],
+      "label": "Podium edge",
+      "overlays": [
+        {
+          "type": "note",
+          "text": "Podium setback to be confirmed",
+          "position": [
+            0.06,
+            0.12
+          ],
+          "at": 0.4,
+          "duration": 2.8
+        }
+      ]
+    },
+    {
+      "type": "end_card",
+      "duration": 3.4,
+      "title": "Next steps",
+      "lines": [
+        "Confirm podium setback",
+        "Confirm plant deck access",
+        "Issue for coordination"
+      ]
+    }
+  ],
+  "overlays": [
+    {
+      "type": "lower_third",
+      "title": "Coordination review",
+      "subtitle": "Level 01 to roof",
+      "at": 3.4,
+      "duration": 3.2
+    }
+  ],
+  "progress_bar": true,
+  "audio": {
+    "music": "../../samples/bed.wav",
+    "narration": {
+      "provider": "piper",
+      "lines": [
+        {
+          "text": "Option B places two towers on a six metre podium.",
+          "segment": 1,
+          "offset": 0.4
+        },
+        {
+          "text": "The podium runs thirty metres along the street.",
+          "segment": 1,
+          "offset": 4.9
+        },
+        {
+          "text": "Two items need confirmation before issue.",
+          "segment": 2,
+          "offset": 0.6
+        },
+        {
+          "text": "First, the podium setback.",
+          "segment": 3,
+          "offset": 1.6
+        },
+        {
+          "text": "Then the model is issued for coordination.",
+          "segment": 4,
+          "offset": 0.8
+        }
+      ],
+      "voice": "en_US-ljspeech-high",
+      "rate": "+5%"
+    }
+  },
+  "captions": {
+    "burn": true,
+    "sidecar": true
+  },
+  "output": {
+    "name": "massing_review_voiced",
+    "crf": 18,
+    "x264_preset": "medium"
+  }
+}

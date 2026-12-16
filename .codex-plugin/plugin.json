@@ -2,18 +2,25 @@
   "interface": {
     "capabilities": [],
     "category": "Creativity",
-    "defaultPrompt": "Create an original BIMja reel with a clear visual explanation, authentic demonstration and natural female narration.",
+    "defaultPrompt": "Turn my render sequence into a titled, annotated film with captions, in 16:9 and 9:16.",
     "developerName": "Angad Tiwari",
     "displayName": "BIMja Creative Studio",
-    "longDescription": "A private skills collection for reference-led BIMja reels, accurate 3D explainers, authentic software demonstrations, narration, privacy checks and reproducible export. Uses available execution tools; skills alone do not install an editing engine or provide hosted rendering. Includes a pinned OpenKatana CLI bridge and its complete operation catalog; renderer and optional services require an equipped local host.",
-    "shortDescription": "BIM films and visual lessons"
+    "longDescription": "A private skills collection and toolkit for BIMja films. The Video Studio skills drive a local FFmpeg renderer through an MCP server or command line: Navisworks image sequences to MP4, frame-rate conversion, openers, title cards, lower thirds, callouts, highlights, dimension lines, transitions, grades, music bed, narration, captions and multi-format export with delivery checks. Reel Studio covers reference-led reels, accurate 3D explainers, narration, privacy checks and reproducible export. Includes a pinned OpenKatana CLI bridge and its complete operation catalog; the engine, voices and optional services require an equipped local host.",
+    "shortDescription": "BIM films, annotation and visual lessons"
   },
   "name": "bimja-creative-studio",
-  "version": "0.1.1",
-  "description": "Create original BIM tutorials, reels and model films using traceable footage, natural narration and verified editing workflows.",
+  "version": "0.2.0",
+  "description": "Create original BIM tutorials, reels and model films: image sequences to MP4, frame-rate conversion, titles, callouts, highlights, narration, captions and 16:9, 9:16 and 4:5 exports, with verified editing workflows.",
   "author": {
     "name": "Angad Tiwari"
   },
-  "keywords": [],
+  "keywords": [
+    "video",
+    "bim",
+    "ffmpeg",
+    "navisworks",
+    "captions",
+    "narration"
+  ],
   "skills": "./skills"
 }

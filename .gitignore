@@ -25,3 +25,11 @@ __pycache__/
 *.blend
 *.glb
 .DS_Store
+
+# Video Studio work folders and the private deny list
+/workspace/
+/samples/
+.bvs-denylist
+.work-*/
+*_report.json
+!docs/samples/*.png

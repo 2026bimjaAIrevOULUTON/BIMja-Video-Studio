@@ -1,0 +1,14 @@
+{
+  "name": "bimja-video-studio",
+  "owner": {
+    "name": "Angad Tiwari"
+  },
+  "plugins": [
+    {
+      "name": "bimja-creative-studio",
+      "source": "./",
+      "description": "Create original BIM tutorials, reels and model films: image sequences to MP4, frame-rate conversion, titles, callouts, highlights, narration, captions and 16:9, 9:16 and 4:5 exports, with verified editing workflows.",
+      "version": "0.2.0"
+    }
+  ]
+}
