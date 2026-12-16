@@ -1,0 +1,27 @@
+# Python environments and caches
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.coverage
+
+# Keep personal settings, source footage and render jobs out of commits
+.env
+.env.*
+/OpenKatana/
+/media/
+/projects/
+/jobs/
+/renders/
+/outputs/
+*.mp4
+*.webm
+*.mov
+*.wav
+*.mp3
+*.m4a
+*.ifc
+*.rvt
+*.blend
+*.glb
+.DS_Store
