@@ -1,0 +1,179 @@
+{
+  "date": "2026-12-06",
+  "purpose": "Presentation references, not account audit",
+  "items": [
+    {
+      "url": "https://www.instagram.com/reel/DgkVCrJAAU-/",
+      "review_status": "DOM and visual samples inspected; not full audiovisual review",
+      "observations": [
+        "Laptop filmed Revit result; paired tool logos and Fable 5.2 + Revit headline."
+      ],
+      "creator": "naman.ai.aec",
+      "evidence_date": "2026-12-06",
+      "audio_review": "not performed"
+    },
+    {
+      "url": "https://www.instagram.com/reel/DgFbTFjAa1X/",
+      "review_status": "DOM and visual samples inspected; not full audiovisual review",
+      "observations": [
+        "Cafe walkthrough full vertical scene; navy edge gradient, white heading, thin viewfinder frame and time HUD."
+      ],
+      "creator": "naman.ai.aec",
+      "evidence_date": "2026-12-06",
+      "audio_review": "not performed"
+    },
+    {
+      "url": "https://www.instagram.com/reel/Dd9MTSmIpys/",
+      "review_status": "DOM and visual samples inspected; not full audiovisual review",
+      "observations": [
+        "Walkthrough plus lower workflow lanes diagram: Designer/Flora/Video tool/Claude; pipeline explanation."
+      ],
+      "creator": "naman.ai.aec",
+      "evidence_date": "2026-12-06",
+      "audio_review": "not performed"
+    },
+    {
+      "url": "https://www.instagram.com/reel/DgNH-ZhywSK/",
+      "review_status": "DOM and visual samples inspected; not full audiovisual review",
+      "observations": [
+        "Revit cinematic section lesson; upper UI/lower presenter, large opening Revit label then full UI crop. User rejects audio style and finds flow uneven; no listening judgment made."
+      ],
+      "creator": "civil_by_yahya_sir",
+      "evidence_date": "2026-12-06",
+      "audio_review": "not performed"
+    },
+    {
+      "url": "https://www.instagram.com/reel/DgfLsSlg-Z4/",
+      "review_status": "DOM and visual samples inspected; not full audiovisual review",
+      "observations": [
+        "Wall/openings/grid dimension tutorial; upper real Revit plan and toolbar, presenter below."
+      ],
+      "creator": "civil_by_yahya_sir",
+      "evidence_date": "2026-12-06",
+      "audio_review": "not performed"
+    },
+    {
+      "url": "https://www.instagram.com/reel/DgXWzIgAM8J/",
+      "review_status": "DOM and visual samples inspected; not full audiovisual review",
+      "observations": [
+        "AutoCAD LM section one-command tutorial; upper UI/lower presenter and big opening label. Caption technical claims not verified."
+      ],
+      "creator": "civil_by_yahya_sir",
+      "evidence_date": "2026-12-06",
+      "audio_review": "not performed"
+    },
+    {
+      "url": "https://www.instagram.com/p/DfZIhWvs0ZW/",
+      "review_status": "DOM and visual samples inspected; not full audiovisual review",
+      "observations": [
+        "Static poster: pyRevit free masterclass; white/yellow minimal headline, expert portrait/name. Not a motion reference."
+      ],
+      "creator": "buildambit.official",
+      "evidence_date": "2026-12-06",
+      "audio_review": "not performed"
+    },
+    {
+      "url": "https://www.instagram.com/reel/Dgj3k5DRp6c/",
+      "review_status": "DOM and visual samples inspected; not full audiovisual review",
+      "observations": [
+        "Presenter hook followed by filmed desktop generated pendant model; white rounded short caption: Your 3D model is ready."
+      ],
+      "creator": "anya_forda",
+      "evidence_date": "2026-12-06",
+      "audio_review": "not performed"
+    },
+    {
+      "url": "https://www.instagram.com/p/Df57MQdslIO/",
+      "review_status": "DOM and visual samples inspected; not full audiovisual review",
+      "observations": [
+        "Static infographic: OPENCLAW hub and six numbered cards; restrained green/off-white with separate offer strip. Potential original motion adaptation: reveal one branch at a time."
+      ],
+      "creator": "be10x.in",
+      "evidence_date": "2026-12-06",
+      "audio_review": "not performed"
+    },
+    {
+      "url": "https://www.instagram.com/reel/De8i4jpxTVH/",
+      "review_status": "DOM and visual samples inspected; not full audiovisual review",
+      "observations": [
+        "Presenter uses physical blank sheet hook What is MCP in Architecture; lower small subtitles; caption describes connected-app pipeline."
+      ],
+      "creator": "arch_ai_lab",
+      "evidence_date": "2026-12-06",
+      "audio_review": "not performed"
+    },
+    {
+      "url": "https://www.instagram.com/reel/DgF3jojPYwg/",
+      "review_status": "DOM and visual samples inspected; not full audiovisual review",
+      "observations": [
+        "10-second AI-labelled 2D plan to wireframe to materials/landscape transformation; rendered house above drawing. At sampled 5.2 seconds: stone/timber/glass facade. Not proof of actual construction sequence."
+      ],
+      "creator": "ai.sapotskaya",
+      "evidence_date": "2026-12-06",
+      "audio_review": "not performed"
+    },
+    {
+      "url": "https://www.instagram.com/reel/DgbUymAMiD4/",
+      "review_status": "DOM and visual samples inspected; not full audiovisual review",
+      "observations": [
+        "49.9-second RhinoAI explainer; presenter lower half, changing evidence card above, big keywords with green highlight; 15.9-second frame has prompt/expected-result card and supporting diagram."
+      ],
+      "creator": "constructing.tomorrow / buildersbrain_",
+      "evidence_date": "2026-12-06",
+      "audio_review": "not performed"
+    },
+    {
+      "url": "https://www.instagram.com/balkanarchitect/",
+      "review_status": "Profile and three visual samples inspected; not full audiovisual review",
+      "observations": [
+        "Plan/ribbon remains visible; cursor halo and phrase captions; presenter positioned to preserve software context."
+      ]
+    }
+  ],
+  "creator_scan": {
+    "constructing.tomorrow": {
+      "grid_inventory_count": 24,
+      "scope": "All 24 currently exposed grid posts opened individually; visual samples, cover-only carousel checks and some metadata-only initial-black videos. Not entire historical archive or full audio review.",
+      "additional_samples": {
+        "Dggebe1MCpu": "Punch-list prompt",
+        "Dgd5iH-MaBn": "RFI agent caption; video initial black frame only, metadata only",
+        "DgYv9O_saZm": "Scheduling upper timeline card RFI missed, Caught Before It Slips, orange accent",
+        "DgVJ-PLs2wI": "AI drawing comparison with blueprint background",
+        "DgSlKN1sKds": "Back-charges dark blue upper jobsite visual",
+        "DgShwhZBUde": "Outdoor humor Nobody: The government:",
+        "DgQAbKWs-Wa": "Dream AI green graph paper",
+        "DgNfBBAMc52": "API pricing dark ruler/chart background",
+        "DgLxGknM3Jf": "Temporary works upper jobsite formwork/lower presenter",
+        "DgGq-BFs77w": "NetSuite agent caption with upper spreadsheet evidence card/lower presenter",
+        "DgIQPsbESXb": "Creator story carousel first slide only: yellow headline/portrait/social proof",
+        "DgEGPInspWc": "AI camera caption; upper jobsite tracking boxes/lower presenter",
+        "DgDL0KqMDsX": "Prefab upper crane-module footage/lower presenter",
+        "DgBhZyiMaKN": "22 Revit skills caption; metadata only, initial black",
+        "DgAnDnDsv5P": "Paper-trail lesson: Told, Never Written, CM Series Ep59/100; site instruction photo/document extract/lower presenter",
+        "DgAxQj8hpz5": "Full-frame presenter, upper small jobsite video card and subtitles",
+        "Df--TB8sZMT": "Permit prescreen caption; metadata only, initial black",
+        "DeYKd7Fg8SY": "CM terms part5 office B-roll, black-backed white hook, detail in caption",
+        "Dex7NreAK0N": "Top10 India firms caption; metadata only, initial black",
+        "Dgbn3QrAnFf": "Outdoor mountain B-roll; large career hook, detail in caption",
+        "DR8EpnaEdtc": "Intro carousel cover only: portrait/handwritten arrows/credentials",
+        "DC5GS0ey1vh": "Procore event carousel cover only",
+        "DO3ed3MAI8F": "Autodesk event carousel cover only"
+      },
+      "adaptation": "Practical one-problem topic; repeatable presenter/evidence-card layout; distinguish news, tutorial and humor; use relevant resource CTA. Verify technical claims separately.",
+      "posts_opened": 24
+    },
+    "balkanarchitect": {
+      "reels_sampled": 3,
+      "scope": "Profile and visual samples; not full archive or audio review",
+      "samples": {
+        "DgfZywLhn6g": "Plan/ribbon, yellow cursor halo, presenter lower-right",
+        "DgXrXAWv71x": "Plan backdrop, presenter and yellow rounded phrase captions",
+        "DgNW4M-BzDZ": "Revit railing linework/ribbon with same cursor and phrase captions"
+      }
+    }
+  },
+  "metricool": {
+    "date_range": "2026-11-01 to 2026-12-06",
+    "result": "Competitor reels IGCR01/03/04 returned rows: []; no performance conclusions"
+  }
+}

@@ -1,0 +1,9 @@
+interface:
+  display_name: BIMja Reel Studio
+  short_description: Create visual BIM lessons and verified films
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+  default_prompt: Use $bimja-reel-studio to create an original BIMja lesson with clear
+    3D explanations, authentic footage and natural narration.
+policy:
+  allow_implicit_invocation: true
