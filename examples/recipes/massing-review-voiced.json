@@ -150,7 +150,7 @@
         {
           "text": "Two items need confirmation before issue.",
           "segment": 2,
-          "offset": 1.0
+          "offset": 0.6
         },
         {
           "text": "First, the podium setback.",
@@ -160,10 +160,11 @@
         {
           "text": "Then the model is issued for coordination.",
           "segment": 4,
-          "offset": 0.4
+          "offset": 0.8
         }
       ],
-      "voice": "en_US-ljspeech-high"
+      "voice": "en_US-ljspeech-high",
+      "rate": "+5%"
     }
   },
   "captions": {
