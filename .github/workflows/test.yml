@@ -25,3 +25,37 @@ jobs:
           /usr/bin/python3 -c "from PIL import Image"
       - name: Check plugin, manifests, bridge and real FFmpeg exports
         run: /usr/bin/python3 -m unittest discover -v
+
+  engine:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check out the pinned engine without model weights or demo media
+        uses: actions/checkout@v4
+        with:
+          repository: rk0neki/OpenKatana
+          ref: b9282bf0740a7df5b5a8862b5e289ef4cd642641
+          path: OpenKatana
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /openkatana/
+            !/openkatana/models/*.onnx
+            /LICENSE
+            /NOTICE
+            /THIRD_PARTY_NOTICES.md
+            /licenses/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install rendering dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          google-chrome --version
+          python -m pip install --only-binary=:all: 'numpy>=1.26,<3' 'Pillow>=10,<13' 'playwright>=1.50,<2'
+      - name: Compare live catalog and render synthetic clips through the bridge
+        run: python tests/check_engine.py --engine OpenKatana
