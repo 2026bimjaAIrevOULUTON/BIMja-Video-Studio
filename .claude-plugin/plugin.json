@@ -1,0 +1,16 @@
+{
+  "name": "bimja-creative-studio",
+  "version": "0.2.0",
+  "description": "Create original BIM tutorials, reels and model films: image sequences to MP4, frame-rate conversion, titles, callouts, highlights, narration, captions and 16:9, 9:16 and 4:5 exports, with verified editing workflows.",
+  "author": {
+    "name": "Angad Tiwari"
+  },
+  "keywords": [
+    "video",
+    "bim",
+    "ffmpeg",
+    "navisworks",
+    "captions",
+    "narration"
+  ]
+}

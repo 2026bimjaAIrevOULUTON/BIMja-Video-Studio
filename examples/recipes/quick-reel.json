@@ -1,0 +1,15 @@
+{
+  "title": "Orbit reel",
+  "audience": "public",
+  "presets": ["9:16", "4:5"],
+  "fps": 30,
+  "timeline": [
+    {"type": "opener", "duration": 2.0, "title": "Massing in 8 seconds", "kicker": "BIMJA"},
+    {"type": "sequence", "path": "../../samples/orbit", "fps": 6, "retime": "blend", "fit": "crop",
+     "focus": [0.5, 0.45]},
+    {"type": "end_card", "duration": 2.0, "title": "Made with BIMja Video Studio"}
+  ],
+  "captions": {"from_narration": false, "events": [
+    {"text": "Podium, two towers, one plant deck", "at": 2.4, "duration": 3.0}]},
+  "output": {"name": "orbit_reel"}
+}

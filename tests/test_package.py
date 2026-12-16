@@ -23,7 +23,7 @@ class PackageTests(unittest.TestCase):
         self.assertEqual(generic["extensions"]["com.openai"]["interface"], codex["interface"])
         self.assertEqual((ROOT / codex["skills"]).resolve(), SKILLS)
         names = {file.parent.name for file in SKILLS.glob("*/SKILL.md")}
-        self.assertEqual(names, {"bimja-reel-studio", "openkatana-editing"})
+        self.assertEqual(names, {"bimja-reel-studio", "openkatana-editing", "bimja-video-studio", "sequence-to-mp4"})
         for name in names:
             content = (SKILLS / name / "SKILL.md").read_text(encoding="utf-8")
             self.assertTrue(content.startswith(f"---\nname: {name}\ndescription: "))

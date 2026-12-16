@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "bimja-video-studio": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--quiet",
+        "--project",
+        "${CLAUDE_PLUGIN_ROOT}",
+        "bvs-mcp"
+      ]
+    }
+  }
+}

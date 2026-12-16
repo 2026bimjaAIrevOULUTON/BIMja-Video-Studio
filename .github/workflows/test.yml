@@ -59,3 +59,29 @@ jobs:
           python -m pip install --only-binary=:all: 'numpy>=1.26,<3' 'Pillow>=10,<13' 'playwright>=1.50,<2'
       - name: Compare live catalog and render synthetic clips through the bridge
         run: python tests/check_engine.py --engine OpenKatana
+
+  toolkit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install FFmpeg, fonts and the toolkit
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core fonts-inter
+          python -m pip install .
+      - name: Run every test, including full renders on synthetic footage
+        run: python -m unittest discover -v
+      - name: Command line smoke test
+        run: |
+          mkdir -p "$RUNNER_TEMP/bvs"
+          cd "$RUNNER_TEMP/bvs"
+          bvs capabilities
+          bvs sample orbit --frames 12 --size 640x360
+          bvs retime orbit retimed.mp4 --from 6 --to 24 --quality fast
+          bvs check retimed.mp4 --duration 2

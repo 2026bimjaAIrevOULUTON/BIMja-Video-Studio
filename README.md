@@ -1,15 +1,61 @@
 # BIMja Video Studio
 
-Turn a recorded BIM demonstration or a verified PNG sequence into a reviewable MP4. This repository carries **BIMja Creative Studio 0.1.1**, its two agent workflows and a standalone FFmpeg finishing command.
+Turn BIM renders into finished films. Point an agent at a folder of Navisworks frames and ask for a titled, annotated, narrated film in 16:9 and 9:16; the toolkit does the frame work with FFmpeg and checks the delivery. This repository carries **BIMja Creative Studio 0.2.0**: the Video Studio toolkit with its MCP server and command line, two new agent skills, and the earlier Reel Studio and OpenKatana workflows.
+
+> The repository is private. Its owner can change that in the GitHub settings.
 
 | Task | Entry point | What runs locally |
 | --- | --- | --- |
+| Compose a film: opener, title cards, lower thirds, callouts, highlights, dimension lines, transitions, grade, music, narration, captions, 16:9 / 9:16 / 4:5 | [Video Studio skill](skills/bimja-video-studio/SKILL.md) | `bvs render` or the `render_film` MCP tool: JSON recipe in, MP4s, SRT, contact sheet and report out |
+| Image sequence to MP4, and low frame rate (for example 6 fps) to 24 fps by interpolation, blending or repeat | [Sequence to MP4 skill](skills/sequence-to-mp4/SKILL.md) | `bvs inspect`, `bvs retime`, `bvs encode` or the matching MCP tools |
 | Plan reels, walkthroughs, 3D lessons, client films, music-only cuts or animated episodes | [BIMja Reel Studio](skills/bimja-reel-studio/SKILL.md) | Production guidance for a compatible agent host, including narration, shot records and privacy review |
 | Check canonical frames | [Manifest verifier](skills/bimja-reel-studio/scripts/verify_render_manifest.py) | Python checks frame order, paths, hashes, dimensions, PNG structure and timing |
-| Trim, fit, caption and mix a delivery | [FFmpeg finishing](skills/bimja-reel-studio/references/ffmpeg-finishing.md) | Local movie or manifest in, H.264 MP4, contact sheet and measured output report out |
+| Trim, fit, caption and mix a single delivery | [FFmpeg finishing](skills/bimja-reel-studio/references/ffmpeg-finishing.md) | Local movie or manifest in, H.264 MP4, contact sheet and measured output report out |
 | Edit timelines, build compositions, process 3D scenes and render | [OpenKatana editing](skills/openkatana-editing/SKILL.md) | A bridge to the separately installed engine, with [75 operation signatures](skills/openkatana-editing/references/catalog.json) |
 
-## Try a local export
+## Quick start: Video Studio
+
+Needs Python 3.10+, FFmpeg 6+ with ffprobe, libx264, AAC and libass, and ideally the Inter font. From the repository root:
+
+```bash
+pip install .            # or: uv tool install .
+bvs capabilities         # presets, grades, transitions, installed voices
+
+# Synthetic test footage (an orbit around an abstract massing; no client data)
+bvs sample samples/orbit --frames 48
+python3 -c "from bimja_video_studio import samples; samples.make_still('samples/still.png')"
+bvs tone-bed samples/bed.wav --seconds 40
+
+# Smooth a 6 fps render to 24 fps, or compare all three modes
+bvs retime samples/orbit samples/orbit_24.mp4 --from 6 --to 24
+bvs retime samples/orbit samples/compare --from 6 --to 24 --compare
+
+# Render the example film in 16:9 and 9:16
+bvs validate examples/recipes/massing-review.json
+bvs render examples/recipes/massing-review.json --out samples/renders
+```
+
+The render writes `massing_review_16x9.mp4`, `massing_review_9x16.mp4`, an SRT and a contact sheet for each, and `massing_review_report.json` with the segment ledger, narration timing, loudness and delivery checks. See the [recipe guide](skills/bimja-video-studio/references/recipe.md) for every field.
+
+![Contact sheet of the 16:9 example](docs/samples/massing_review_16x9_contact.png)
+
+**Frame rate.** Interpolation is the default for low-frame-rate footage. It can warp thin parts (railings, mullions, cables, grid lines) and fast camera turns; when a shot does, set `"retime": "blend"` or `"repeat"` on that segment. RIFE AI interpolation is used only if `rife-ncnn-vulkan` is installed and you pass `--engine rife`.
+
+**Narration.** Draft with the free `placeholder` voice (timed silence that drives captions), then use a recorded file, Piper or edge-tts. ElevenLabs is supported but bills the account it runs on. See [narration and captions](skills/bimja-video-studio/references/narration.md).
+
+**Protected terms.** Keep client names and NDA project codes in `~/.bvs-denylist` (one per line, never committed). The wording check reads it, and `python3 scripts/check_repo_clean.py` fails if any file in the repository mentions one.
+
+## Use it from an agent
+
+- **Claude Code:** add the repository as a plugin marketplace (`/plugin marketplace add PATH_OR_REPO`) and install `bimja-creative-studio`. [.claude-plugin/plugin.json](.claude-plugin/plugin.json) loads the skills, and [.mcp.json](.mcp.json) starts the MCP server with `uv run --project ${CLAUDE_PLUGIN_ROOT} bvs-mcp`. Without uv, change the command to `bvs-mcp` after `pip install .`.
+- **Claude Desktop or any MCP client:** run `bvs-mcp` (stdio). Set `BVS_WORKSPACE` to the folder holding your renders; every path the tools touch must be inside it.
+- **Codex and other hosts:** [plugin.json](plugin.json) and [.codex-plugin/plugin.json](.codex-plugin/plugin.json) point at the `skills/` folder.
+
+MCP tools: `studio_capabilities`, `inspect_sequence`, `sequence_to_mp4`, `retime_sequence`, `recipe_schema`, `validate_recipe`, `render_film`, `check_video`, `contact_sheet`, `make_sample_sequence`, `lint_text`.
+
+Agents working on this repository should read [AGENTS.md](AGENTS.md).
+
+## Finish a single movie with the Reel Studio helper
 
 Use Python 3.11+ and FFmpeg with ffprobe, libx264, AAC and libass. Pillow adds pixel decoding to the verifier. From the repository root, run this example in a fresh directory for outputs.
 
@@ -40,7 +86,7 @@ python3 "$REEL/finish.py" /path/to/render-manifest.json --out jobs/model-review
 
 Follow the [manifest contract](skills/bimja-reel-studio/references/render-contracts.md). The exporter checks the complete sequence before encoding, respects recorded order and rational frame rate, and leaves the original frames in place. It stages temporary links or copies, so allow space for a second sequence across filesystems. Verification covers the supplied records and files. Keep evidence of the source revision, actual renderer and approved finishes separately.
 
-## Use the plugin
+## Reel Studio plugin notes
 
 Point a compatible host at the repository root with [plugin.json](plugin.json) or [.codex-plugin/plugin.json](.codex-plugin/plugin.json). Keep the entire `skills/` directory alongside them. A host that loads skills directly can use each directory under `skills/`. The Python commands also work independently.
 
@@ -72,7 +118,7 @@ Use `call TOOL --arguments /absolute/path/to/args.json` in place of `catalog` wi
 python3 -m unittest discover -v
 ```
 
-Tests cover plugin resources, manifest validation, mocked dispatch of every catalog entry and real FFmpeg exports with synthetic media. Media tests skip if FFmpeg or ffprobe is absent. Install Pillow to run pixel decoding checks. The suite needs no network, paid accounts, production media or upstream engine.
+Tests cover plugin resources, manifest validation, mocked dispatch of every catalog entry and real FFmpeg exports with synthetic media. The Video Studio tests (recipe model, wording checks, sequence detection, all three frame-rate modes, a full two-preset render and the MCP workspace guard) run when the toolkit is installed (`pip install .`) and skip otherwise. Media tests skip if FFmpeg or ffprobe is absent. Install Pillow to run pixel decoding checks. The suite needs no network, paid accounts, production media or upstream engine.
 
 Keep projects, source footage and render jobs outside version control. The repository includes public reference links and editorial observations. It grants no rights to third-party media. Preserve the [upstream notices](skills/openkatana-editing/references/engine-workflow.md) when distributing external dependencies.
 
