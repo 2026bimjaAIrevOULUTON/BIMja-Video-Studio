@@ -1,6 +1,9 @@
+from contextlib import redirect_stderr
 import importlib.util
+import io
 import json
 from pathlib import Path
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -21,10 +24,30 @@ class BridgeTests(unittest.TestCase):
             with patch('sys.argv', argv), patch.object(bridge.subprocess, 'check_output', side_effect=git_outputs), patch.object(bridge.subprocess, 'run') as run:
                 run.return_value.returncode = 0
                 try:
-                    code = bridge.main()
+                    with redirect_stderr(io.StringIO()):
+                        code = bridge.main()
                 except SystemExit as exc:
                     code = exc.code
                 return code, run.call_args
+
+    def test_all_catalog_names_reach_upstream_dispatch(self):
+        path = Path(__file__).resolve().parents[1] / 'references/catalog.json'
+        for op in json.loads(path.read_text(encoding='utf-8')):
+            with self.subTest(name=op['name']):
+                code, call = self.invoke(['call', op['name']], [bridge.PIN, ''], args={})
+                self.assertEqual(code, 0)
+                command = call.args[0]
+                self.assertEqual(command[:6], [sys.executable, '-m', 'openkatana',
+                                               'call', op['name'], '--arguments'])
+                self.assertEqual(Path(command[6]).name, 'args.json')
+                self.assertEqual(command[7], '--workspace')
+                self.assertEqual(Path(command[8]).name, 'work')
+
+    def test_catalog_and_doctor(self):
+        for action, operation in [('catalog', 'tools'), ('doctor', 'doctor')]:
+            code, call = self.invoke([action], [bridge.PIN, ''])
+            self.assertEqual(code, 0)
+            self.assertEqual(call.args[0][:4], [sys.executable, '-m', 'openkatana', operation])
 
     def test_stale_revision_does_not_execute(self):
         code, call = self.invoke(['catalog'], ['wrong\n'])
