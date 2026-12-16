@@ -75,3 +75,5 @@ python3 -m unittest discover -v
 Tests cover plugin resources, manifest validation, mocked dispatch of every catalog entry and real FFmpeg exports with synthetic media. Media tests skip if FFmpeg or ffprobe is absent. Install Pillow to run pixel decoding checks. The suite needs no network, paid accounts, production media or upstream engine.
 
 Keep projects, source footage and render jobs outside version control. The repository includes public reference links and editorial observations. It grants no rights to third-party media. Preserve the [upstream notices](skills/openkatana-editing/references/engine-workflow.md) when distributing external dependencies.
+
+For an opt-in integration check, run `"$PYTHON" tests/check_engine.py --engine "$ENGINE"` in the engine environment with Chrome, FFmpeg and ffprobe available. This compares live operation names, runs the synthetic trim and HDR preview, then renders a title and a six-frame WebGL sequence through the bridge. Temporary projects are discarded. The separate integration job uses a pinned checkout without demo media or model weights and never connects to a model service.
